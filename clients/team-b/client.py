@@ -1,5 +1,6 @@
 """
 Клиент команды B: вызывает C (POST /applications) только при ALLOWED
+URL соседа берётся из NEIGHBOR_URL (по умолчанию http://localhost:8083)
 """
 import os
 import json
@@ -7,7 +8,7 @@ import sys
 import httpx
 import time
 
-APPLICATIONS_URL = os.environ.get("APPLICATIONS_URL", "http://localhost:8083")
+NEIGHBOR_URL = os.environ.get("NEIGHBOR_URL", "http://localhost:8083")
 TIMEOUT = 3
 
 
@@ -25,7 +26,7 @@ def call_applications(learner_id, course_id, cohort_id, decision, eligibility_id
     }
     start = time.time()
     try:
-        resp = httpx.post(f"{APPLICATIONS_URL}/applications", json=body, headers=headers, timeout=TIMEOUT)
+        resp = httpx.post(f"{NEIGHBOR_URL}/applications", json=body, headers=headers, timeout=TIMEOUT)
         duration_ms = int((time.time() - start) * 1000)
         return {
             "step": "B→C",
